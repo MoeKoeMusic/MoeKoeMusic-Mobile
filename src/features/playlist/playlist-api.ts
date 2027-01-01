@@ -1,5 +1,13 @@
 import type { PlayerTrack } from '@/features/player/types';
-import { detectAudioQuality, pickNumber, pickStringLike, pickText, toRecord, toRecords } from '@/lib/api-parse';
+import {
+  detectAudioQuality,
+  pickAlbumAudioId,
+  pickNumber,
+  pickStringLike,
+  pickText,
+  toRecord,
+  toRecords,
+} from '@/lib/api-parse';
 import { normalizeDurationMs, sizedImage, splitArtistTitle } from '@/lib/format';
 import { bootstrapMobileApi, mobileApi } from '@/lib/kugou-api';
 
@@ -62,7 +70,7 @@ export async function fetchPlaylistTracks(
         album: pickText(albumInfo.name) || undefined,
         coverUrl: sizedImage(pickText(item.cover), 240),
         albumId: pickStringLike(item.album_id) || undefined,
-        albumAudioId: pickStringLike(item.album_audio_id, item.audio_id, item.mixsongid) || undefined,
+        albumAudioId: pickAlbumAudioId(item) || undefined,
         durationMs: normalizeDurationMs(item.timelen),
         vip: pickNumber(item.privilege) >= 10 || undefined,
         quality: detectAudioQuality(item),

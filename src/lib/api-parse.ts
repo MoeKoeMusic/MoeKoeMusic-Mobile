@@ -53,6 +53,15 @@ export function pickNumber(...values: unknown[]): number {
   return 0;
 }
 
+/**
+ * 专辑音乐 id（album_audio_id / MixSongID）。
+ * 歌单曲目接口只给 mixsongid 不给 album_audio_id；audio_id 不是专辑音乐 id
+ * （部分歌曲的 audio_id 指向另一段 16 秒试听片段），不能作为候选。
+ */
+export function pickAlbumAudioId(record: Record<string, unknown>): string {
+  return pickStringLike(record.album_audio_id, record.mixsongid, record.MixSongID);
+}
+
 export function formatApiError(error: unknown): string {
   if (error instanceof Error && error.message) {
     return error.message;
