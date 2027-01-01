@@ -9,8 +9,12 @@ export type VipSignInResult = {
   canUpgrade?: boolean;
 };
 
+/** 领取日期用设备本地日期（与桌面端及酷狗服务端口径一致），UTC 日期在 0-8 点会变成昨天。 */
 function todayKey(): string {
-  return new Date().toISOString().split('T')[0];
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${now.getFullYear()}-${month}-${day}`;
 }
 
 /** 提取酷狗返回体里的错误码，兼容 { error_code } 与包在 body 里的两种形态。 */

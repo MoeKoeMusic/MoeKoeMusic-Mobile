@@ -1,5 +1,13 @@
 import type { PlayerTrack } from '@/features/player/types';
-import { detectAudioQuality, pickNumber, pickStringLike, pickText, toRecord, toRecords } from '@/lib/api-parse';
+import {
+  detectAudioQuality,
+  pickAlbumAudioId,
+  pickNumber,
+  pickStringLike,
+  pickText,
+  toRecord,
+  toRecords,
+} from '@/lib/api-parse';
 import { formatPlayCount, normalizeDurationMs, sizedImage, stripEmTags } from '@/lib/format';
 import { mobileApi, bootstrapMobileApi } from '@/lib/kugou-api';
 
@@ -92,7 +100,7 @@ function mapSongRecord(item: Record<string, unknown>): PlayerTrack | null {
     album: stripEmTags(pickText(item.AlbumName)) || undefined,
     coverUrl: sizedImage(pickText(item.Image), 240),
     albumId: pickStringLike(item.AlbumID) || undefined,
-    albumAudioId: pickStringLike(item.MixSongID) || undefined,
+    albumAudioId: pickAlbumAudioId(item) || undefined,
     durationMs: normalizeDurationMs(item.Duration),
     vip: pickNumber(item.Privilege) >= 10 || undefined,
     quality: detectAudioQuality(item),
